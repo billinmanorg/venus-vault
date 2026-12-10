@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venus Vault</title>
+<meta name="description" content="Women are building an AI of their own. Keep your writing in your own vault, have private details taken out, share what you choose, and get paid when AI learns from it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&amp;family=Fraunces:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
+<style>
+:root{--night:#1f0e2b;--ink:#1d1226;--ground:#f7f3fb;--magenta:#e0357f;--violet:#8f36d8;--venus-gold:#f1c27b;--display:'Fraunces',Georgia,serif;--body:'DM Sans',system-ui,sans-serif;color-scheme:light}
+/* layout: full-bleed bands, content held to 1200px by the --g gutter; one column under 900px */
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f3fb}
+.vv{position:relative;width:1440px;font-family:'DM Sans',system-ui,sans-serif;font-size:17px;line-height:1.55;color:#1d1226;background:#f7f3fb;overflow:hidden;-webkit-font-smoothing:antialiased}
+.vv h1,.vv h2,.vv h3,.vv h4,.vv p,.vv ul,.vv ol,.vv figure,.vv dl,.vv dd{margin:0;padding:0}
+.vv ul,.vv ol{list-style:none}
+.vv a{color:inherit;text-decoration:none}
+.vv h1{font:400 84px/1.0 'Fraunces',Georgia,serif;letter-spacing:-.028em}
+.vv h2{font:400 52px/1.06 'Fraunces',Georgia,serif;letter-spacing:-.022em}
+.vv h3{font:500 26px/1.2 'Fraunces',Georgia,serif;letter-spacing:-.012em}
+.vv h4{font:600 17px/1.35 'DM Sans',sans-serif}
+.vv em{font-style:italic}
+.lead{font-size:21px;line-height:1.5;color:#4c3f59}
+.night{background:#1f0e2b;color:#f7effc}
+.night .lead{color:#dccbea}
+.small{font-size:14.5px;line-height:1.5;color:#6a5c78}
+.night .small{color:#b9a6cc}
+.sec{padding:112px 120px;position:relative}
+.sec.tight{padding-top:88px;padding-bottom:88px}
+.paper{background:#fff}
+.lavbg{background:#efe6fb}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.head{max-width:760px;margin-bottom:56px}
+.head p{margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:999px;font:600 17px/1 'DM Sans',sans-serif;white-space:nowrap}
+.btn.g{background:linear-gradient(90deg,#e0357f,#8f36d8);color:#fff;box-shadow:0 14px 34px -14px rgba(200,40,150,.75)}
+.btn.o{border:1.5px solid rgba(255,255,255,.34);color:#fff}
+.btn.s{height:44px;padding:0 20px;font-size:15px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;font:600 13px/1 'DM Sans',sans-serif;white-space:nowrap}
+.tag.lav{background:#ece2fa;color:#5a2aa0}
+.tag.soon{background:#fff3df;color:#8a5a12}
+.night .tag.soon{background:rgba(241,194,123,.16);color:#f1c27b}
+.tag.st-p{background:#efeaf4;color:#4c3f59}
+.tag.st-m{background:#fde3ee;color:#b81f67}
+.tag.st-b{background:#dff3ef;color:#17766a}
+.tag.verd{background:#dff3ef;color:#17766a}
+.tag.out{border:1.5px solid #d8c9e8;color:#4c3f59;background:#fff}
+.tag.on{background:linear-gradient(90deg,#e0357f,#8f36d8);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:28px 120px;position:relative;z-index:4}
+.nav ul{display:flex;gap:34px;font-size:15.5px;font-weight:500;color:#e6d8f2}
+.nav li.on{color:#fff;box-shadow:0 2px 0 #f1c27b;padding-bottom:4px}
+.logo{display:inline-flex;align-items:center;gap:12px;font:500 24px/1 'Fraunces',Georgia,serif;letter-spacing:-.012em;color:#fff}
+.logomark{position:relative;display:inline-block}
+.logomark canvas{width:100%;height:100%;display:block}
+.logomark i{position:absolute;left:50%;top:50%;width:22%;height:22%;margin:-11% 0 0 -11%;border-radius:50%;background:#f1c27b;box-shadow:0 0 10px 2px rgba(241,194,123,.7)}
+.planet{display:block;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff6dd 0,#f6cf8a 34%,#ee9fa0 66%,#b84c9c 100%);box-shadow:0 0 90px 24px rgba(241,194,123,.32),0 0 26px 4px rgba(255,214,150,.5)}
+.gap{display:grid;grid-template-columns:1fr 1.1fr;gap:88px;align-items:center}
+.words{display:flex;flex-wrap:wrap;gap:9px 8px}
+.w{display:block;height:15px;border-radius:8px;background:#e2d6ef}
+.w.on{background:linear-gradient(90deg,#e0357f,#8f36d8)}
+.w.half{background:linear-gradient(90deg,#e0357f 50%,#e2d6ef 50%)}
+.gapkey{display:flex;gap:26px;margin-top:26px;font-size:14.5px;color:#5b4d68}
+.gapkey span{display:flex;align-items:center;gap:8px}
+.gapkey i{width:26px;height:10px;border-radius:5px;background:#e2d6ef;display:block}
+.gapkey i.on{background:linear-gradient(90deg,#e0357f,#8f36d8)}
+.bignum{font:400 120px/0.9 'Fraunces',Georgia,serif;letter-spacing:-.04em;background:linear-gradient(90deg,#e0357f,#8f36d8);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding-right:6px}
+.covers{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cov{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 #e9dff2,0 26px 44px -34px rgba(60,20,90,.55)}
+.cov-art{position:relative;height:190px;overflow:hidden}
+.cov-art canvas{position:absolute;right:-56px;top:-70px;width:230px;height:230px}
+.cov-art i{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,6,30,0) 28%,rgba(20,6,30,.78) 100%)}
+.cov-art .tag{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(4px)}
+.cov-art h3{position:absolute;left:18px;right:18px;bottom:16px;color:#fff;font-size:24px;line-height:1.12}
+.cov-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.who{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14.5px}
+.av{display:inline-flex;border-radius:50%;overflow:hidden;flex:none;align-items:center;justify-content:center}
+.av canvas{width:86%;height:86%}
+.cov dl{display:flex;gap:18px;font-size:13px;color:#6a5c78}
+.cov dt{font-size:12px;color:#716382}
+.cov dd{color:#1d1226;font-weight:600;font-size:13.5px}
+.cov-f{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:12px;border-top:1px solid #f0e9f6}
+.cov-f b{font:500 26px/1 'Fraunces',Georgia,serif}
+.cov-f span{font-size:13px;font-weight:600;color:#b81f67}
+.pv{display:grid;grid-template-columns:420px 1fr;background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 50px 90px -50px rgba(60,20,90,.6),0 0 0 1px #ebe1f4}
+.pv-l{padding:34px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:18px}
+.pv-l canvas.pg{position:absolute;right:-110px;top:-130px;width:330px;height:330px;opacity:.7}
+.pv-l h3{font-size:34px;line-height:1.08;position:relative;margin-top:60px}
+.pv-l .who{color:#fff;position:relative}
+.pv-l p{color:#eadcf5;font-size:15.5px;position:relative}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;position:relative;margin-top:4px}
+.facts div{font-size:13px;color:#d5c3e6}
+.facts b{display:block;color:#fff;font-size:16px;font-weight:600}
+.pv-buy{margin-top:auto;position:relative;background:rgba(255,255,255,.1);border-radius:20px;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pv-buy b{font:500 34px/1 'Fraunces',Georgia,serif}
+.pv-buy small{display:block;font-size:12.5px;color:#d5c3e6;margin-top:4px}
+.pv-r{padding:34px;display:flex;flex-direction:column;gap:18px;background:#fcfaff}
+.pv-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pv-top h4{font-size:18px}
+.meter{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#5b4d68}
+.meter i{width:22px;height:8px;border-radius:4px;background:#e2d6ef;display:block}
+.meter i.u{background:linear-gradient(90deg,#e0357f,#8f36d8)}
+.bub{max-width:88%;padding:14px 18px;border-radius:20px;font-size:15.5px;line-height:1.5}
+.bub.u{align-self:flex-end;background:linear-gradient(90deg,#e0357f,#8f36d8);color:#fff;border-bottom-right-radius:6px}
+.bub.v{align-self:flex-start;background:#fff;box-shadow:inset 0 0 0 1.5px #ebe1f4;border-bottom-left-radius:6px}
+.bub .src{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px;color:#6a5c78;align-items:center}
+.bub .src .tag{height:25px;font-size:12.5px;padding:0 10px}
+.asks{display:flex;flex-wrap:wrap;gap:8px}
+.asks span{font-size:13.5px;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px #e4d9ef;color:#4c3f59}
+.inp{display:flex;align-items:center;gap:10px;height:54px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px #d8c9e8;padding:0 8px 0 20px;color:#716382;font-size:15px}
+.inp span{flex:1}
+.inp b{width:40px;height:40px;border-radius:50%;background:linear-gradient(90deg,#e0357f,#8f36d8);color:#fff;display:flex;align-items:center;justify-content:center}
+.pv-note{font-size:13.5px;color:#6a5c78;display:flex;gap:9px;align-items:flex-start}
+.pv-note svg{margin-top:2px;color:#17766a}
+.two{display:grid;grid-template-columns:1fr 1.25fr;gap:72px;align-items:center}
+.two.top{align-items:start}
+.two>*,.gap>*,.g2>*,.g3>*{min-width:0}
+.ticks li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid #e9dff2}
+.ticks li:first-child{border-top:0}
+.ticks svg{color:#17766a;margin-top:3px}
+.night .ticks li{border-color:rgba(255,255,255,.12)}
+.night .ticks svg{color:#f1c27b}
+.split{display:grid;grid-template-columns:1fr 1fr;border-radius:36px;overflow:hidden;color:#fff}
+.split>div{padding:40px 44px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.split .a{background:linear-gradient(100deg,#e0357f,#8f36d8)}
+.split .b{background:#1f0e2b}
+.split b{font:400 76px/0.9 'Fraunces',Georgia,serif;letter-spacing:-.03em}
+.split p{font-size:17px;max-width:360px}
+.ways{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1.5px solid #1d1226}
+.ways>*{min-width:0}
+.ways>div{padding:26px 24px 8px 0}
+.ways>div+div{padding-left:24px;border-left:1px solid #d8c9e8}
+.ways h3{margin:12px 0 8px;font-size:23px}
+.ways .wi{width:46px;height:46px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;color:#b81f67;box-shadow:inset 0 0 0 1.5px #e4d9ef}
+.vv .promise{margin-top:34px;display:flex;gap:12px;align-items:center;font-size:15.5px;color:#4c3f59;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:inset 0 0 0 1.5px #e4d9ef}
+.promise svg{color:#8a5a12;flex:none}
+.cta{position:relative;overflow:hidden;padding:120px;text-align:left}
+.cta-art{position:absolute;right:-300px;top:-300px;width:1000px;height:1000px;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 40%);mask-image:linear-gradient(90deg,transparent 4%,#000 40%)}
+.cta-art canvas{width:100%;height:100%}
+.cta .planet.cta-planet{position:absolute;right:140px;top:140px}
+.cta-in{position:relative;z-index:2;max-width:720px}
+.cta-in h2{font-size:60px;margin-bottom:22px}
+.cta-in .row{margin-top:34px}
+.foot{padding:72px 120px 40px;border-top:1px solid rgba(255,255,255,.1)}
+.foot-top{display:grid;grid-template-columns:1.2fr 1.6fr;gap:80px}
+.foot-brand p{color:#cdbbe0;font-size:15.5px;margin:20px 0 24px;max-width:380px}
+.foot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.foot h4{font-size:14.5px;color:#f1c27b;margin-bottom:14px}
+.foot li{font-size:15px;color:#e1d2ee;padding:5px 0}
+.foot-base{display:flex;justify-content:space-between;gap:40px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:13.5px;color:#a995bd}
+.foot-base p:first-child{max-width:720px}
+.red{font:400 19px/1.75 'Fraunces',Georgia,serif;color:#2a1b36}
+.red mark{background:#fde3ee;color:#b81f67;border-radius:7px;padding:1px 8px;font:600 14px/1 'DM Sans',sans-serif;white-space:nowrap}
+.red s{color:#a898b8}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ctl{background:#fff;border-radius:26px;padding:30px;box-shadow:inset 0 0 0 1.5px #e4d9ef}
+.ctl .ci{width:48px;height:48px;border-radius:15px;background:#f3ecfa;color:#7a3ad0;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.ctl h3{font-size:23px;margin-bottom:8px}
+.ctl p{font-size:15.5px;color:#4c3f59}
+.ctl q{display:block;margin-top:14px;font:italic 400 15px/1.45 'Fraunces',Georgia,serif;color:#6a5c78;quotes:none}
+.chat{display:flex;flex-direction:column;gap:14px}
+.night .tag.out{background:transparent;border-color:rgba(255,255,255,.3);color:#f7effc}
+.tag.st-t{background:#fff3df;color:#8a5a12}
+.pl{position:relative;z-index:2}
+.pl-wire{position:absolute;left:27px;top:60px;bottom:60px;width:2px;background:linear-gradient(180deg,#f1c27b,#e0357f,#8f36d8)}
+.pl-row{position:relative;display:grid;grid-template-columns:56px 340px 1fr;gap:34px;align-items:center;padding:22px 0}
+.pl-n{width:56px;height:56px;border-radius:50%;background:#1f0e2b;box-shadow:inset 0 0 0 1.5px rgba(241,194,123,.7);color:#f1c27b;font:italic 400 24px/1 'Fraunces',Georgia,serif;display:flex;align-items:center;justify-content:center}
+.pl-row h3{color:#fff;margin-bottom:8px}
+.pl-row .plt{color:#d5c3e6;font-size:15.5px}
+.pc{background:#fff;color:#1d1226;border-radius:22px;padding:22px 26px;box-shadow:0 30px 60px -34px rgba(0,0,0,.8)}
+.pc .red{font-size:18px;line-height:1.7}
+.pc .small{margin-top:10px}
+.kv{display:flex;flex-wrap:wrap;gap:8px}
+.kv span{display:inline-flex;gap:8px;align-items:baseline;padding:8px 14px;border-radius:12px;background:#f3ecfa;font-size:14.5px}
+.kv small{color:#6a5c78;font-size:12.5px}
+.kv b{font-weight:600}
+.qa{display:grid;gap:10px}
+.qa div{display:grid;grid-template-columns:84px 1fr;gap:14px;font-size:15.5px;align-items:baseline}
+.qa small{font-weight:600;font-size:12.5px;color:#b81f67}
+.qa .a small{color:#6a2bc0}
+.chk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.chk div{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;font-weight:600}
+.chk svg{color:#17766a;margin-top:2px}
+.chk small{display:block;color:#6a5c78;font-size:12.5px;font-weight:400}
+.seq{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1.5px solid #1d1226}
+.seq>div{padding:24px 26px 0 0}
+.seq>div+div{padding-left:26px;border-left:1px solid #d8c9e8}
+.seq .sn{font:italic 400 40px/1 'Fraunces',Georgia,serif;color:#b266c4;display:block;margin-bottom:12px}
+.seq h3{font-size:22px;margin-bottom:6px}
+.seq .sn small{font:500 14px/1 'DM Sans',sans-serif;color:#5b4d68;letter-spacing:0}
+.seq .sq{font-size:15px;color:#4c3f59}
+.teaser{display:grid;gap:0;position:relative}
+.teaser .pc{box-shadow:0 30px 60px -40px rgba(60,20,90,.6),0 0 0 1px #e4d9ef}
+.tw{width:2px;height:26px;margin:0 auto;background:linear-gradient(180deg,#e0357f,#8f36d8)}
+.dest{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.dest .tag{height:34px;padding:0 14px;font-size:14px}
+.pi{background:linear-gradient(transparent 58%,#ffc4dc 58%);border-radius:2px;padding:0 1px}
+.ba-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-weight:600;font-size:14px;color:#5b4d68}
+.dsm{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.dsm b{display:block;font:500 22px/1.2 'Fraunces',Georgia,serif;letter-spacing:-.01em}
+.dsm small{color:#6a5c78;font-size:13.5px}
+.seq.three{grid-template-columns:repeat(3,1fr)}
+.pstrip{display:grid;grid-template-columns:1fr 1.9fr;gap:64px;align-items:center}
+.pstrip>*{min-width:0}
+.vv{width:100%;--g:max(40px,calc(50vw - 600px))}
+.sec,.nav,.cta,.foot{padding-left:var(--g);padding-right:var(--g)}
+.vv h1,.vv h2,.vv h3,.ht{text-wrap:balance}
+.vv a:focus-visible,.vv button:focus-visible,.shelf:focus-visible{outline:2px solid #f1c27b;outline-offset:3px}
+.nav ul a{padding:12px 0;display:inline-block}
+.lh{position:relative;overflow:hidden;min-height:900px}
+.lh-stage{position:absolute;right:calc(var(--g) - 390px);top:-50px;width:1000px;height:1000px}
+.lh-art,.lh-pops{position:absolute;inset:0}
+.lh-art{-webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 34%);mask-image:linear-gradient(90deg,transparent 2%,#000 34%)}
+.lh-art canvas{position:absolute;inset:0;width:100%;height:100%;animation:spin 200s linear infinite}
+.lh-art canvas.r2{animation-duration:340s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{50%{box-shadow:0 0 130px 44px rgba(241,194,123,.42),0 0 30px 6px rgba(255,214,150,.62)}}
+.lh-art .planet{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;animation:glow 7s ease-in-out infinite}
+.pop{position:absolute;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.97);color:#1d1226;border-radius:18px;padding:12px 16px 12px 12px;box-shadow:0 24px 50px -18px rgba(10,0,20,.7);font-size:14.5px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(12px) scale(.95);transition:opacity .7s ease,transform .7s ease}
+.pop.on{opacity:1;transform:none}
+.pop small{display:block;font-weight:400;color:#6a5c78;font-size:12.5px}
+.pop .cic{width:38px;height:38px;border-radius:11px;background:#f3ecfa;display:flex;align-items:center;justify-content:center;color:#7a3ad0;flex:none}
+.pop.s1{left:34%;top:18%}
+.pop.s2{left:1%;top:61%}
+.pop.s3{left:37%;top:73%}
+.lh-in{position:relative;z-index:4;padding:74px 0 0 var(--g);max-width:calc(var(--g) + 820px)}
+.heads{display:grid;margin-bottom:22px}
+.hslide{grid-area:1 / 1;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .9s ease,transform .9s ease,visibility 0s .9s}
+.hslide.on{opacity:1;visibility:visible;transform:none;transition:opacity .9s ease,transform .9s ease}
+.vv .hslide .ht{font:400 84px/1.0 'Fraunces',Georgia,serif;letter-spacing:-.028em;margin:0 0 20px;font-size:min(var(--fs,84px),6vw);color:#f7effc}
+.vv .hslide .lk{font:italic 400 31px/1.25 'Fraunces',Georgia,serif;color:#ffcfe1;letter-spacing:-.01em}
+.lh-in .lead{max-width:560px;margin-bottom:34px}
+.hdots{display:flex;gap:8px;align-items:center;margin-top:22px}
+.hdots button{width:34px;height:44px;border:0;background:rgba(255,255,255,.3);background-clip:content-box;padding:19px 0;cursor:pointer;border-radius:3px}
+.hdots button[aria-current="true"]{background-color:#f1c27b}
+.hdots .pp{width:auto;background:none;color:#d5c3e6;font:500 13.5px/1 'DM Sans',sans-serif;margin-left:10px;padding:0 6px}
+.lh-facts{position:absolute;left:var(--g);bottom:46px;display:flex;gap:40px;z-index:4;font-size:15px;color:#d5c3e6}
+.lh-facts span{display:flex;align-items:center;gap:9px}
+.lh-facts svg{color:#f1c27b}
+.vv .lh-cap{position:absolute;right:var(--g);bottom:40px;z-index:4;font:italic 400 15px/1.4 'Fraunces',Georgia,serif;color:#e6d8f2;max-width:286px;background:rgba(31,14,43,.86);border-radius:14px;padding:12px 16px}
+.cta-art canvas{animation:spin 260s linear infinite}
+.shelf{display:flex;align-items:flex-end;gap:10px;overflow-x:auto;margin-top:56px;padding:10px 4px 0;border-bottom:10px solid #2a1238;border-radius:0 0 6px 6px}
+.spine{flex:none;width:64px;border-radius:7px 7px 0 0;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 0 10px;box-shadow:inset -6px 0 10px -6px rgba(0,0,0,.45),inset 5px 0 8px -6px rgba(255,255,255,.35)}
+.spine .sv{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+.spine b{display:block;font:500 15.5px/1.2 'Fraunces',Georgia,serif;letter-spacing:-.005em}
+.spine i{display:block;font:500 11.5px/1.35 'DM Sans',sans-serif;font-style:normal;color:#f3dcea}
+.spine .sy{font:600 11px/1 'DM Sans',sans-serif;color:#ffe3b8;margin-top:10px}
+.cta .planet.cta-planet{animation:glow 7s ease-in-out infinite}
+@media (max-width:1240px){.pop.s2{display:none}.vv .lh-cap{display:none}}
+@media (max-width:900px){
+.vv h1{font-size:44px;line-height:1.03}
+.vv h1 br{display:none}
+.vv h2{font-size:33px}
+.vv h3{font-size:22px}
+.vv .lead{font-size:17.5px}
+.vv .sec{padding:60px 22px}
+.vv .head{margin-bottom:34px}
+.vv .btn{height:52px;font-size:16px;padding:0 22px}
+.vv .btn.s{height:40px;font-size:14px;padding:0 16px}
+.vv .nav{padding:16px 22px}
+.vv .logo{font-size:20px;gap:9px}
+.vv .gap{grid-template-columns:1fr;gap:34px}
+.vv .w{height:11px}
+.vv .bignum{font-size:84px}
+.vv .covers{grid-template-columns:1fr 1fr;gap:12px}
+.vv .cov-art{height:140px}
+.vv .cov-art h3{font-size:18px;left:12px;right:12px;bottom:12px}
+.vv .cov-art .tag{left:10px;top:10px;height:24px;font-size:11.5px;padding:0 9px}
+.vv .cov-art canvas{width:160px;height:160px;right:-40px;top:-40px}
+.vv .cov-b{padding:12px}
+.vv .cov dl{flex-direction:column;gap:4px}
+.vv .cov-f b{font-size:21px}
+.vv .cov-f span{font-size:11.5px}
+.vv .pv{grid-template-columns:1fr;border-radius:24px}
+.vv .pv-l,.vv .pv-r{padding:22px}
+.vv .pv-l h3{font-size:27px;margin-top:44px}
+.vv .two,.vv .two.rev{grid-template-columns:1fr;gap:30px}
+.vv .split{grid-template-columns:1fr;border-radius:24px}
+.vv .split>div{padding:24px;min-height:0}
+.vv .split b{font-size:56px}
+.vv .ways{grid-template-columns:1fr}
+.vv .ways>div,.vv .ways>div+div{padding:22px 0;padding-left:0;border-left:0;border-top:1px solid #d8c9e8}
+.vv .ways>div:first-child{border-top:0}
+.vv .cta{padding:112px 22px 70px}
+.vv .cta-in h2{font-size:36px}
+.vv .cta-art{width:560px;height:560px;right:-300px;top:-300px}
+.vv .cta .planet.cta-planet{right:26px;top:26px}
+.vv .foot{padding:44px 22px 30px}
+.vv .foot-top{grid-template-columns:1fr;gap:34px}
+.vv .foot-cols{grid-template-columns:1fr 1fr;gap:24px}
+.vv .foot-base{flex-direction:column;gap:12px;margin-top:34px}
+.vv .g3,.vv .g2{grid-template-columns:1fr;gap:14px}
+.vv .ctl{padding:22px;border-radius:20px}
+.vv .sec.tight{padding-top:60px;padding-bottom:60px}
+.vv .pl-row{grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:16px 0}
+.vv .pl-row .pc{grid-column:1 / 3;padding:16px 18px}
+.vv .pl-n{width:44px;height:44px;font-size:19px}
+.vv .pl-wire{left:21px}
+.vv .chk{grid-template-columns:1fr}
+.vv .qa div{grid-template-columns:1fr;gap:2px}
+.vv .seq{grid-template-columns:1fr}
+.vv .seq>div{padding:20px 0;padding-left:0;border-left:0;border-top:1px solid #d8c9e8}
+.vv .seq>div:first-child{border-top:0}
+.vv .seq.three{grid-template-columns:1fr}
+.vv .pstrip{grid-template-columns:1fr;gap:26px}
+.vv{font-size:16px;--g:22px}
+.vv .nav ul{display:none}
+.vv .lh{min-height:0;padding-bottom:36px}
+.vv .lh-stage{position:relative;right:auto;top:auto;left:50%;width:560px;height:560px;margin:-6px 0 -30px -280px}
+.vv .lh-art{-webkit-mask-image:none;mask-image:none}
+.vv .lh-art .planet{width:76px;height:76px;margin:-38px 0 0 -38px}
+.vv .lh-in{padding:26px 22px 0;max-width:none}
+.vv .hslide .ht{font-size:42px;line-height:1.04;margin-bottom:14px}
+.vv .hslide .ht br{display:none}
+.vv .hslide .lk{font-size:22px}
+.vv .lh-in .lead{margin-bottom:26px}
+.vv .lh-facts{position:relative;left:auto;bottom:auto;flex-direction:column;gap:10px;padding:0 22px;font-size:14.5px}
+.vv .pop{font-size:13px;padding:9px 12px 9px 9px;border-radius:14px;gap:9px}
+.vv .pop .cic{width:30px;height:30px;border-radius:9px}
+.vv .pop.s1{left:19%;top:5%}
+.vv .pop.s2{display:flex;left:27%;top:78%}
+.vv .pop.s3{display:none}
+.vv .cta .planet.cta-planet{width:70px !important;height:70px !important}
+.vv .shelf{margin-top:34px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="vv"><header class="lh night" id="top"><nav class="nav" aria-label="Main"><span class="logo"><span class="logomark" style="width:34px;height:34px"><canvas class="" data-rose="160" data-sw="0.03" data-op="0.95" data-stops="#f1c27b,#ff6fa5,#b99cff" aria-hidden="true"></canvas><i></i></span>Venus Vault</span><ul><li><a href="#library">The library</a></li><li><a href="#training">Training data</a></li><li><a href="#earn">Earn</a></li><li><a href="#marketplace">Marketplace</a></li><li><a href="#plans">Plans</a></li></ul><a class="btn g s" href="https://twinchat.tech">Open the app</a></nav><div class="lh-in"><div class="heads" id="heads"><div class="hslide on" style="--fs:80px"><h1 class="ht">Women are building <br>an AI of their own.</h1><p class="lk">Your voice is valuable. Be part of it.</p></div><div class="hslide" style="--fs:84px" aria-hidden="true"><p class="ht">AI needs a <br>feminine side. <br>Help build it.</p><p class="lk">Women are building it together. Add your voice.</p></div><div class="hslide" style="--fs:72px" aria-hidden="true"><p class="ht">An AI built from <br>women's voices. <br>Yours belongs in it.</p><p class="lk">Every woman who adds her story makes it wiser.</p></div><div class="hslide" style="--fs:72px" aria-hidden="true"><p class="ht">Women are giving AI <br>its missing voice. <br>Add yours.</p><p class="lk">Your voice is valuable here.</p></div><div class="hslide" style="--fs:84px" aria-hidden="true"><p class="ht">Come build an AI <br>of women's own.</p><p class="lk">Your voice is the part only you can add.</p></div></div><p class="lead">Venus learns from what women choose to share, and from centuries of books women have already written. Your files stay in your vault, private details are taken out for you, and you are paid when your words are used.</p><div class="row"><a class="btn g" href="https://twinchat.tech">Open Venus Vault in Twin Vault</a><a class="btn o" href="#training">See how it works</a></div><div class="hdots" id="hdots"><button type="button" aria-label="Headline 1 of 5" aria-current="true"></button><button type="button" aria-label="Headline 2 of 5"></button><button type="button" aria-label="Headline 3 of 5"></button><button type="button" aria-label="Headline 4 of 5"></button><button type="button" aria-label="Headline 5 of 5"></button><button type="button" class="pp" id="hpause" aria-pressed="false">Pause</button></div></div><div class="lh-stage" aria-hidden="true"><div class="lh-art"><canvas class="r1" data-rose="760" data-sw="0.0032" data-op="0.55" data-stops="#f1c27b,#ff6fa5,#e0357f,#8f36d8,#b99cff" aria-hidden="true"></canvas><canvas class="r2" data-rose="380" data-sw="0.004" data-op="0.22" data-stops="#b99cff,#ff8fb4,#f1c27b" aria-hidden="true"></canvas><span class="planet"></span></div><div class="lh-pops" id="pops"><div class="pop s1 on" data-i="0"><span class="cic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6.5 3.5h7.5l4 4v13h-11.5zM14 3.5v4h4M9.5 12.5h5M9.5 16h5"/></svg></span><span>Journal<small>2019 to 2021</small></span><span class="tag st-p">Private</span></div><div class="pop s2 on" data-i="1"><span class="cic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6.5 3.5h7.5l4 4v13h-11.5zM14 3.5v4h4M9.5 12.5h5M9.5 16h5"/></svg></span><span>Novel, 1813<small>Jane Austen</small></span><span class="tag st-t">Library</span></div><div class="pop s3 on" data-i="2"><span class="cic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6.5 3.5h7.5l4 4v13h-11.5zM14 3.5v4h4M9.5 12.5h5M9.5 16h5"/></svg></span><span>Essay<small>Starting over at forty</small></span><span class="tag st-b">Both</span></div></div></div><div class="lh-facts"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13z"/></svg>Private by default</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3.500l7.500 2.500v6c0 4.300-3.100 7.500-7.500 8.800c-4.400-1.300-7.500-4.500-7.500-8.800v-6z"/></svg>Private information removed for you</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17M14.6 9.3c-.5-.8-1.4-1.3-2.6-1.3c-1.6 0-2.7.8-2.7 2s1 1.7 2.7 2s2.8.8 2.8 2s-1.2 2-2.8 2c-1.300 0-2.300-.5-2.800-1.400M12 6.300v1.700M12 16v1.700"/></svg>Paid when your data is used</span></div><p class="lh-cap">The pattern Venus draws against Earth over eight years. One line says little. Together they make a shape.</p></header><section id="gap" class="sec"><div class="gap"><div><span class="bignum">26.5%</span><h2 style="margin:18px 0 20px">AI has heard less from women.</h2><p class="lead">Researchers estimate that women wrote about a quarter of the text one of the best-known AI models learned from. What is missing is not opinion about women. It is women describing their own lives.</p><p class="small" style="margin-top:18px;max-width:520px">Estimate by Kuntz and Silva, University of Pittsburgh Institute for Cyber Law, Policy, and Security, 2023. The authors worked from published proxies, so the figure is approximate.</p></div><div><div class="words" role="img" aria-label="100 words, about 26 of them highlighted"><i class="w on" style="width:46px"></i><i class="w on" style="width:46px"></i><i class="w on" style="width:88px"></i><i class="w" style="width:52px"></i><i class="w" style="width:46px"></i><i class="w" style="width:34px"></i><i class="w" style="width:88px"></i><i class="w" style="width:52px"></i><i class="w" style="width:88px"></i><i class="w" style="width:64px"></i><i class="w half" style="width:104px"></i><i class="w" style="width:34px"></i><i class="w" style="width:52px"></i><i class="w" style="width:104px"></i><i class="w on" style="width:58px"></i><i class="w" style="width:46px"></i><i class="w" style="width:52px"></i><i class="w" style="width:34px"></i><i class="w" style="width:72px"></i><i class="w" style="width:88px"></i><i class="w" style="width:58px"></i><i class="w on" style="width:72px"></i><i class="w on" style="width:64px"></i><i class="w" style="width:64px"></i><i class="w on" style="width:52px"></i><i class="w on" style="width:46px"></i><i class="w on" style="width:58px"></i><i class="w" style="width:52px"></i><i class="w" style="width:64px"></i><i class="w" style="width:88px"></i><i class="w" style="width:58px"></i><i class="w" style="width:64px"></i><i class="w" style="width:88px"></i><i class="w on" style="width:64px"></i><i class="w" style="width:104px"></i><i class="w" style="width:64px"></i><i class="w" style="width:72px"></i><i class="w" style="width:58px"></i><i class="w on" style="width:46px"></i><i class="w" style="width:58px"></i><i class="w" style="width:58px"></i><i class="w" style="width:72px"></i><i class="w" style="width:72px"></i><i class="w" style="width:34px"></i><i class="w on" style="width:52px"></i><i class="w" style="width:58px"></i><i class="w" style="width:88px"></i><i class="w on" style="width:88px"></i><i class="w on" style="width:34px"></i><i class="w on" style="width:58px"></i><i class="w" style="width:64px"></i><i class="w on" style="width:104px"></i><i class="w" style="width:104px"></i><i class="w" style="width:58px"></i><i class="w" style="width:34px"></i><i class="w" style="width:52px"></i><i class="w" style="width:64px"></i><i class="w" style="width:64px"></i><i class="w" style="width:64px"></i><i class="w" style="width:64px"></i><i class="w" style="width:46px"></i><i class="w on" style="width:52px"></i><i class="w" style="width:64px"></i><i class="w" style="width:34px"></i><i class="w" style="width:72px"></i><i class="w" style="width:46px"></i><i class="w" style="width:72px"></i><i class="w" style="width:52px"></i><i class="w" style="width:58px"></i><i class="w" style="width:46px"></i><i class="w" style="width:104px"></i><i class="w" style="width:34px"></i><i class="w" style="width:46px"></i><i class="w on" style="width:34px"></i><i class="w" style="width:58px"></i><i class="w" style="width:46px"></i><i class="w on" style="width:104px"></i><i class="w" style="width:34px"></i><i class="w on" style="width:46px"></i><i class="w on" style="width:72px"></i><i class="w" style="width:64px"></i><i class="w on" style="width:58px"></i><i class="w on" style="width:88px"></i><i class="w" style="width:104px"></i><i class="w on" style="width:104px"></i><i class="w" style="width:52px"></i><i class="w" style="width:46px"></i><i class="w" style="width:46px"></i><i class="w" style="width:52px"></i><i class="w" style="width:52px"></i><i class="w" style="width:52px"></i><i class="w" style="width:52px"></i><i class="w" style="width:88px"></i><i class="w on" style="width:46px"></i><i class="w" style="width:58px"></i><i class="w" style="width:46px"></i><i class="w" style="width:104px"></i><i class="w" style="width:88px"></i><i class="w" style="width:52px"></i><i class="w on" style="width:58px"></i></div><div class="gapkey"><span><i class="on"></i>Written by women</span><span><i></i>Everything else</span></div></div></div></section><section class="sec paper" id="library"><div class="two top"><div><h2 style="margin-bottom:18px">Venus starts with a library</h2><p class="lead">Before the first member adds a word, Venus is trained on books women have already written: every one we can find that is out of copyright. Centuries of women's writing, read by an AI built for women.</p></div><ul class="ticks "><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Novels, memoirs, essays, poems and plays</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Free to learn from, because the copyright has run out</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every answer still names its source: author, title, year</span></li></ul></div><div class="shelf" role="region" aria-label="Sixteen books from the library" tabindex="0"><div class="spine" style="height:319px;background:linear-gradient(150deg,#2a1658,#6b2fb0)"><span class="sv"><b>Revelations of Divine Love</b><i>Julian of Norwich</i></span><span class="sy">c. 1395</span></div><div class="spine" style="height:391px;background:linear-gradient(150deg,#2a1658,#6b2fb0)"><span class="sv"><b>The Book of the City of Ladies</b><i>Christine de Pizan</i></span><span class="sy">1405</span></div><div class="spine" style="height:280px;background:linear-gradient(150deg,#5a1650,#a02a78)"><span class="sv"><b>Oroonoko</b><i>Aphra Behn</i></span><span class="sy">1688</span></div><div class="spine" style="height:334px;background:linear-gradient(150deg,#3b1264,#7a2a9a)"><span class="sv"><b>Poems on Various Subjects</b><i>Phillis Wheatley</i></span><span class="sy">1773</span></div><div class="spine" style="height:421px;background:linear-gradient(150deg,#3b1264,#7a2a9a)"><span class="sv"><b>A Vindication of the Rights of Woman</b><i>Mary Wollstonecraft</i></span><span class="sy">1792</span></div><div class="spine" style="height:268px;background:linear-gradient(150deg,#3a0f3f,#7d1f6e)"><span class="sv"><b>Pride and Prejudice</b><i>Jane Austen</i></span><span class="sy">1813</span></div><div class="spine" style="height:252px;background:linear-gradient(150deg,#2b1140,#5a1a6b)"><span class="sv"><b>Frankenstein</b><i>Mary Shelley</i></span><span class="sy">1818</span></div><div class="spine" style="height:289px;background:linear-gradient(150deg,#4a1238,#8a2466)"><span class="sv"><b>Jane Eyre</b><i>Charlotte Brontë</i></span><span class="sy">1847</span></div><div class="spine" style="height:446px;background:linear-gradient(150deg,#5a1650,#a02a78)"><span class="sv"><b>Incidents in the Life of a Slave Girl</b><i>Harriet Jacobs</i></span><span class="sy">1861</span></div><div class="spine" style="height:275px;background:linear-gradient(150deg,#5a1650,#a02a78)"><span class="sv"><b>Little Women</b><i>Louisa May Alcott</i></span><span class="sy">1868</span></div><div class="spine" style="height:268px;background:linear-gradient(150deg,#1e2350,#473a9c)"><span class="sv"><b>Middlemarch</b><i>George Eliot</i></span><span class="sy">1871</span></div><div class="spine" style="height:261px;background:linear-gradient(150deg,#241a5c,#5234a8)"><span class="sv"><b>Poems</b><i>Emily Dickinson</i></span><span class="sy">1890</span></div><div class="spine" style="height:254px;background:linear-gradient(150deg,#3b1264,#7a2a9a)"><span class="sv"><b>The Awakening</b><i>Kate Chopin</i></span><span class="sy">1899</span></div><div class="spine" style="height:309px;background:linear-gradient(150deg,#4a1238,#8a2466)"><span class="sv"><b>The Age of Innocence</b><i>Edith Wharton</i></span><span class="sy">1920</span></div><div class="spine" style="height:293px;background:linear-gradient(150deg,#3a0f3f,#7d1f6e)"><span class="sv"><b>A Room of One&#x27;s Own</b><i>Virginia Woolf</i></span><span class="sy">1929</span></div><div class="spine" style="height:277px;background:linear-gradient(150deg,#4a1238,#8a2466)"><span class="sv"><b>Passing</b><i>Nella Larsen</i></span><span class="sy">1929</span></div></div><p class="small" style="margin-top:14px">Sixteen of the books on the first shelf. All are out of copyright in the United States; other countries set their own terms.</p><div class="head" style="margin:72px 0 34px"><h3 style="font-size:34px">What joins the library next</h3></div><div class="g3"><div class="ctl"><span class="ci"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 5.500h16v10.500h-9l-4.500 3.500v-3.500h-2.500z"/></svg></span><h3>Letters and diaries</h3><p>Published letters and journals, where women wrote most freely.</p></div><div class="ctl"><span class="ci"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3c.6 4.800 4.200 8.400 9 9c-4.800.6-8.400 4.200-9 9c-.6-4.800-4.200-8.400-9-9c4.800-.6 8.400-4.200 9-9"/></svg></span><h3>Speeches and suffrage writing</h3><p>Platform speeches, pamphlets and petitions from the fight for the vote.</p></div><div class="ctl"><span class="ci"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 3.500h12v17h-12zM9 8h6M9 12h6M9 16h4"/></svg></span><h3>Women's magazines and newspapers</h3><p>Papers written and edited by women, issue by issue.</p></div><div class="ctl"><span class="ci"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 11l8-7l8 7v9.500h-5.500v-6h-5v6h-5.500z"/></svg></span><h3>Cookbooks and household books</h3><p>Generations of practical knowledge, labelled by its year.</p></div><div class="ctl"><span class="ci"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M10.500 4a6.500 6.500 0 1 0 0 13a6.500 6.500 0 0 0 0-13M15.500 15.500l5 5"/></svg></span><h3>Science, medicine and travel</h3><p>What women observed, measured and reported first-hand.</p></div><div class="ctl"><span class="ci"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8M4.500 20.500c.8-4 3.800-6 7.500-6s6.700 2 7.500 6"/></svg></span><h3>Public records</h3><p>Testimony and interviews in women's own spoken words.</p></div></div><p class="promise"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 4v16M6 20h12M5 8h14M5 8l-2.500 6a2.800 2.800 0 0 0 5 0zM19 8l-2.500 6a2.800 2.800 0 0 0 5 0z"/></svg><span>Old books carry the views of their time. Venus labels every library source with its author and year, and it is your living experience that keeps her current.</span></p></section><section id="private" class="sec "><div class="two top"><div><h2 style="margin-bottom:18px">Private details come out before anything is shared</h2><p class="lead">Every item goes through private information removal and curation first. You see each change, and nothing leaves Private until you approve it.</p><p class="small" style="margin-top:28px;font-weight:600">What is removed or replaced</p><div class="dest" style="margin-top:10px"><span class="tag out">Names of people</span><span class="tag out">Employers and schools</span><span class="tag out">Places</span><span class="tag out">Exact dates</span><span class="tag out">Phone numbers, emails, addresses</span><span class="tag out">Account and ID numbers</span><span class="tag out">Other people&#x27;s private matters</span><span class="tag out">Anything you mark yourself</span></div><p class="small" style="margin:28px 0 4px;font-weight:600">What curation adds</p><ul class="ticks "><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your items grouped into a dataset, with a title and a summary</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Labels, so the right people can find it</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Thin or repeated pieces set aside</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Both are included when you share, and you approve the draft</span></li></ul></div><div class="teaser"><div class="pc"><div class="ba-h"><span>As she wrote it</span><span class="tag st-m">4 private details found</span></div><p class="red">When <span class="pi">Dana</span> told me <span class="pi">Hartwell</span> was closing the <span class="pi">Leeds</span> office, I called <span class="pi">my sister Jo</span> before I said a word at home.</p></div><div class="tw"></div><div class="pc"><div class="ba-h"><span>After removal</span><span class="tag lav"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Approved by her</span></div><p class="red">When <mark>a colleague</mark> told me <mark>my employer</mark> was closing the <mark>city</mark> office, I called <mark>my sister</mark> before I said a word at home.</p></div><div class="tw"></div><div class="pc"><div class="ba-h"><span>Curated into a dataset</span><span class="tag verd">Yours to approve</span></div><div class="dsm"><span class="av" style="width:48px;height:48px;background:linear-gradient(150deg,#5a1650,#a02a78)"><canvas class="" data-glyph="70" data-p="8" data-q="3" data-r="0.44" data-c1="#e0357f" data-c2="#f1c27b" data-sw="0.05" data-op="0.9" aria-hidden="true"></canvas></span><span><b>Starting over at forty</b><small>9 items chosen, 2 set aside as too short</small></span></div><div class="kv"><span><small>Topic</small><b>Career</b></span><span><small>Life stage</small><b>Mid-career change</b></span><span><small>Kind</small><b>Journal</b></span><span><small>Years</small><b>2019 to 2021</b></span></div></div></div></div></section><section id="training" class="sec night"><div class="head"><h2>One sentence, five steps</h2><p class="lead">What happens to a piece of writing between her vault and a model.</p></div><div class="pl"><div class="pl-wire"></div><div class="pl-row"><span class="pl-n">1</span><div><h3>It starts as her words</h3><p class="plt">A journal entry, an essay, a chapter. It sits in her vault and teaches her own Twin. Nothing else happens unless she says so.</p></div><div class="pc"><p class="red">When <span class="pi">Dana</span> told me <span class="pi">Hartwell</span> was closing the <span class="pi">Leeds</span> office, I called <span class="pi">my sister Jo</span> before I said a word at home.</p></div></div><div class="pl-row"><span class="pl-n">2</span><div><h3>Private information comes out</h3><p class="plt">The removal service replaces people, employers, places and exact dates, and takes out contact details and numbers. She approves every change.</p></div><div class="pc"><p class="red">When <mark>a colleague</mark> told me <mark>my employer</mark> was closing the <mark>city</mark> office, I called <mark>my sister</mark> before I said a word at home.</p></div></div><div class="pl-row"><span class="pl-n">3</span><div><h3>It is curated and labelled</h3><p class="plt">Curation groups her items into a dataset and adds topic, life stage, kind of writing and the years it covers.</p></div><div class="pc"><div class="kv"><span><small>Topic</small><b>Career</b></span><span><small>Life stage</small><b>Mid-career change</b></span><span><small>Kind</small><b>Journal</b></span><span><small>Years</small><b>2019 to 2021</b></span></div></div></div><div class="pl-row"><span class="pl-n">4</span><div><h3>It becomes examples a model can learn from</h3><p class="plt">Her writing is turned into question and answer pairs. The text itself stays alongside them.</p></div><div class="pc"><div class="qa"><div><small>Question</small><span>How might someone tell family that her job is ending?</span></div><div class="a"><small>Answer</small><span>One contributor called her sister first, before she said a word at home.</span></div></div></div></div><div class="pl-row"><span class="pl-n">5</span><div><h3>It is checked and recorded</h3><p class="plt">Every item carries proof that a person wrote it, her permission, and where it came from.</p></div><div class="pc"><div class="chk"><div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Written by a person<small>Checked, not AI-generated</small></span></div><div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Permission on file<small>Signed, renewed each year</small></span></div><div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Source recorded<small>The item in her vault, and what was changed</small></span></div></div></div></div></div></section><section id="earn" class="sec"><div class="head"><h2>Half of every dollar goes back to contributors</h2><p class="lead">Every use is recorded against the items it drew on, so payment follows what was used.</p></div><div class="split"><div class="a"><b>50%</b><p>goes to the women whose data was used, shared by how much each item was used.</p></div><div class="b"><b>50%</b><p>runs Venus Vault: the AI, the marketplace, payments and support.</p></div></div><div class="ways"><div><span class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3c.6 4.800 4.200 8.400 9 9c-4.800.6-8.400 4.200-9 9c-.6-4.800-4.200-8.400-9-9c4.800-.6 8.400-4.200 9-9"/></svg></span><h3>When Venus answers</h3><p class="sub" style="color:#4c3f59">Venus draws on items you marked for her. Each answer lists whose items it used, and those contributors share in it.</p></div><div><span class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 3.500v5M15 3.500v5M6.500 8.500h11v3.500a5.500 5.500 0 0 1-11 0zM12 17.500v3.500"/></svg></span><h3>When a Twin or an app asks Venus</h3><p class="sub" style="color:#4c3f59">Members connect a Twin, and builders connect apps. When your items inform the answer, you are credited.</p></div><div><span class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17M14.6 9.3c-.5-.8-1.4-1.3-2.6-1.3c-1.6 0-2.7.8-2.7 2s1 1.7 2.7 2s2.8.8 2.8 2s-1.2 2-2.8 2c-1.300 0-2.300-.5-2.800-1.400M12 6.300v1.700M12 16v1.700"/></svg></span><h3>When someone adds your dataset</h3><p class="sub" style="color:#4c3f59">You group items into a dataset and set a price. Another member adds it for twelve months.</p></div><div><span class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 3.500h12v17h-12zM9 8h6M9 12h6M9 16h4"/></svg></span><h3>When an AI team trains on it</h3><p class="sub" style="color:#4c3f59">You switch on AI training for an item, then approve each buyer. Opening later.</p></div></div><p class="promise"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 4v16M6 20h12M5 8h14M5 8l-2.500 6a2.800 2.800 0 0 0 5 0zM19 8l-2.500 6a2.800 2.800 0 0 0 5 0z"/></svg><span>Earnings depend on how much your data is used. We do not promise any amount of income.</span></p></section><section class="sec paper" id="marketplace"><div class="head"><span class="tag soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3.500a8.500 8.500 0 1 0 0 17a8.500 8.500 0 0 0 0-17M12 7.500v5l3.500 2"/></svg>Opening soon</span><div style="height:16px"></div><h2>Add another woman's experience to your Twin</h2><p class="lead">Datasets shared by the people who lived them. These listings are examples.</p></div><div class="covers"><article class="cov"><div class="cov-art" style="background:linear-gradient(150deg,#5a1650,#a02a78)"><canvas class="" data-glyph="120" data-p="8" data-q="3" data-r="0.44" data-c1="#e0357f" data-c2="#f1c27b" data-sw="0.012" data-op="0.8" aria-hidden="true"></canvas><i></i><span class="tag">Career</span><h3>Starting over at forty</h3></div><div class="cov-b"><span class="who"><span class="av" style="width:26px;height:26px;background:linear-gradient(150deg,#5a1650,#a02a78)"><canvas class="" data-glyph="70" data-p="8" data-q="3" data-r="0.44" data-c1="#e0357f" data-c2="#f1c27b" data-sw="0.05" data-op="0.9" aria-hidden="true"></canvas></span>Northstar</span><dl><div><dt>Size</dt><dd>12,400 words</dd></div><div><dt>License</dt><dd>12 months, private</dd></div></dl><div class="cov-f"><b>$79</b><span>Ask 3 questions free</span></div></div></article><article class="cov"><div class="cov-art" style="background:linear-gradient(150deg,#2b1140,#5a1a6b)"><canvas class="" data-glyph="120" data-p="8" data-q="3" data-r="0.44" data-c1="#7fd6c2" data-c2="#e0357f" data-sw="0.012" data-op="0.8" aria-hidden="true"></canvas><i></i><span class="tag">Career</span><h3>Back to the office</h3></div><div class="cov-b"><span class="who"><span class="av" style="width:26px;height:26px;background:linear-gradient(150deg,#2b1140,#5a1a6b)"><canvas class="" data-glyph="70" data-p="8" data-q="3" data-r="0.44" data-c1="#7fd6c2" data-c2="#e0357f" data-sw="0.05" data-op="0.9" aria-hidden="true"></canvas></span>Harbor</span><dl><div><dt>Size</dt><dd>8,200 words</dd></div><div><dt>License</dt><dd>12 months, private</dd></div></dl><div class="cov-f"><b>$49</b><span>Ask 3 questions free</span></div></div></article><article class="cov"><div class="cov-art" style="background:linear-gradient(150deg,#5a1650,#a02a78)"><canvas class="" data-glyph="120" data-p="8" data-q="5" data-r="0.72" data-c1="#f1c27b" data-c2="#b99cff" data-sw="0.012" data-op="0.8" aria-hidden="true"></canvas><i></i><span class="tag">Motherhood</span><h3>Raising twins on one income</h3></div><div class="cov-b"><span class="who"><span class="av" style="width:26px;height:26px;background:linear-gradient(150deg,#5a1650,#a02a78)"><canvas class="" data-glyph="70" data-p="8" data-q="5" data-r="0.72" data-c1="#f1c27b" data-c2="#b99cff" data-sw="0.05" data-op="0.9" aria-hidden="true"></canvas></span>Juniper</span><dl><div><dt>Size</dt><dd>15,300 words</dd></div><div><dt>License</dt><dd>12 months, private</dd></div></dl><div class="cov-f"><b>$89</b><span>Ask 3 questions free</span></div></div></article><article class="cov"><div class="cov-art" style="background:linear-gradient(150deg,#3a0f3f,#7d1f6e)"><canvas class="" data-glyph="120" data-p="8" data-q="5" data-r="0.72" data-c1="#ff6fa5" data-c2="#8f36d8" data-sw="0.012" data-op="0.8" aria-hidden="true"></canvas><i></i><span class="tag">Money</span><h3>Selling my first company</h3></div><div class="cov-b"><span class="who"><span class="av" style="width:26px;height:26px;background:linear-gradient(150deg,#3a0f3f,#7d1f6e)"><canvas class="" data-glyph="70" data-p="8" data-q="5" data-r="0.72" data-c1="#ff6fa5" data-c2="#8f36d8" data-sw="0.05" data-op="0.9" aria-hidden="true"></canvas></span>Meridian</span><dl><div><dt>Size</dt><dd>31,000 words</dd></div><div><dt>License</dt><dd>12 months, private</dd></div></dl><div class="cov-f"><b>$129</b><span>Ask 3 questions free</span></div></div></article></div><div style="height:72px"></div><div class="head"><h2>Ask a dataset before you buy it</h2><p class="lead">Three free questions, short answers, and the title of the item each answer came from.</p></div><div class="pv"><div class="pv-l" style="background:linear-gradient(150deg,#5a1650,#a02a78)"><canvas class="pg" data-glyph="150" data-p="8" data-q="3" data-r="0.44" data-c1="#e0357f" data-c2="#f1c27b" data-sw="0.01" data-op="0.8" aria-hidden="true"></canvas><div class="row" style="position:relative"><span class="tag" style="background:rgba(255,255,255,.16);color:#fff">Career</span></div><h3>Starting over at forty</h3><span class="who"><span class="av" style="width:30px;height:30px;background:linear-gradient(150deg,#5a1650,#a02a78)"><canvas class="" data-glyph="70" data-p="8" data-q="3" data-r="0.44" data-c1="#e0357f" data-c2="#f1c27b" data-sw="0.05" data-op="0.9" aria-hidden="true"></canvas></span>Northstar</span><p>Nine essays and journal entries on leaving a twenty-year career, retraining, and the money in between.</p><div class="facts"><div><b>12,400 words</b>Size</div><div><b>9 items</b>Essays and journal</div><div><b>2019 to 2024</b>Years it covers</div><div><b>14 Twins</b>Use it now</div></div><div class="pv-buy"><div><b>$79</b><small>12 months, private use by your Twin</small></div><a class="btn s" style="background:#fff;color:#1d1226" href="#">Add to my vault</a></div></div><div class="pv-r"><div class="pv-top"><h4>Ask before you buy</h4><span class="meter"><i class="u"></i><i></i><i></i>2 of 3 free questions left</span></div><div class="chat"><div class="bub u">How did she handle the pay cut in the first year?</div><div class="bub v">She planned for eighteen lean months, kept one freelance client from her old field, and set a date to review the decision instead of judging it week by week.<div class="src">From <span class="tag lav">The first winter</span> <span class="tag lav">What I told my sister</span></div></div></div><div><p class="small" style="margin-bottom:10px">Questions this dataset answers well</p><div class="asks"><span>What would she do differently?</span><span>How did she explain the gap in interviews?</span><span>When did it start to feel right?</span></div></div><div class="inp"><span>Ask this dataset a question</span><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 12l16-7.500l-5 15.500l-3.500-6.500z"/></svg></b></div><p class="pv-note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3.500l7.500 2.500v6c0 4.300-3.100 7.500-7.500 8.800c-4.400-1.300-7.500-4.500-7.500-8.800v-6z"/></svg><span>Preview answers are short and never quote at length. Northstar's files stay in her vault, and she is paid when her dataset is used.</span></p></div></div></section><section id="plans" class="sec tight lavbg"><div class="pstrip"><div><h2 style="font-size:40px;margin-bottom:16px">Contributing is free. Plans are for asking.</h2><a style="font-weight:600;border-bottom:1.5px solid currentColor;padding-bottom:2px" href="#plans">Compare plans</a></div><div class="seq three"><div><span class="sn">$0<small></small></span><h3>Free</h3><p class="sq">Set up your profile, contribute and earn.</p></div><div><span class="sn">$19<small> a month</small></span><h3>Vault</h3><p class="sq">Your full vault, and answers from Venus.</p></div><div><span class="sn">$99<small> a month</small></span><h3>Vault + Agent</h3><p class="sq">Your Twin can consult Venus for you.</p></div></div></div></section><section class="sec night" id="teams"><div class="two top"><div><span class="tag soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3.500a8.500 8.500 0 1 0 0 17a8.500 8.500 0 0 0 0-17M12 7.500v5l3.500 2"/></svg>Opening later</span><h2 style="margin:18px 0 18px">For AI teams and builders</h2><p class="lead">Train on women's lived experience where it lives, or build an app on Venus. Every item is approved for you by the woman who wrote it.</p><p class="lead" style="margin-top:22px">Write to <a href="mailto:bill@billinman.com" style="border-bottom:1.5px solid currentColor">bill@billinman.com</a></p></div><ul class="ticks "><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Train inside the vault; nothing is copied out by default</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Venus as a service, with sources under every answer</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Licensed datasets inside your own app</span></li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A Venus-trained model to call or tune</span></li></ul></div></section><section class="cta night"><div class="cta-art"><canvas class="" data-rose="600" data-sw="0.0032" data-op="0.4" data-stops="#f1c27b,#ff6fa5,#e0357f,#8f36d8,#b99cff" aria-hidden="true"></canvas></div><span class="planet cta-planet" style="width:120px;height:120px"></span><div class="cta-in"><h2>Your voice is valuable. Be part of it.</h2><p class="lead">Open Venus Vault inside Twin Vault, add your first file, and decide later whether anyone else can use it.</p><div class="row"><a class="btn g" href="https://twinchat.tech">Open Venus Vault in Twin Vault</a><a class="btn o" href="#">Read how it works</a></div></div></section><footer class="foot night"><div class="foot-top"><div class="foot-brand"><span class="logo"><span class="logomark" style="width:34px;height:34px"><canvas class="" data-rose="160" data-sw="0.03" data-op="0.95" data-stops="#f1c27b,#ff6fa5,#b99cff" aria-hidden="true"></canvas><i></i></span>Venus Vault</span><p>Women's lived experience, kept in your own vault and paid when it is used. Venus Vault runs inside Twin Vault.</p><a class="btn g s" href="https://twinchat.tech">Open the app</a></div><div class="foot-cols"><div><h4>Venus Vault</h4><ul><li>How it works</li><li>Training data</li><li>Earn</li><li>Marketplace</li><li>Ask Venus</li><li>Plans</li></ul></div><div><h4>Your data</h4><ul><li>Privacy and control</li><li>Removal and curation</li><li>Member agreement</li><li>Download my records</li><li>Withdraw an item</li></ul></div><div><h4>More</h4><ul><li>For AI teams and builders</li><li>Questions</li><li>Twin Vault</li><li>Contact</li></ul></div></div></div><div class="foot-base"><p>We do not promise any amount of income. The marketplace, Ask Venus and earnings open in stages; each page says what is live.</p><p>&copy; 2026 Venus Vault</p></div></footer></div>
+<script>
+(function(){
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mix(a,b,t){var o='#';for(var i=1;i<6;i+=2){var x=parseInt(a.substr(i,2),16),y=parseInt(b.substr(i,2),16);o+=('0'+Math.round(x+(y-x)*t).toString(16)).slice(-2);}return o;}
+  function prep(c){var d=Math.min(2,window.devicePixelRatio||1),s=c.clientWidth;if(!s)return null;c.width=c.height=Math.round(s*d);var x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.translate(c.width/2,c.height/2);x.lineCap='round';return {x:x,R:c.width/2/1.03};}
+  function rose(c){var p=prep(c);if(!p)return;var x=p.x,R=p.R,n=+c.dataset.rose,st=c.dataset.stops.split(','),rv=0.7233,tv=0.6152;x.lineWidth=Math.max(0.6,+c.dataset.sw*R);x.globalAlpha=+c.dataset.op;
+    for(var i=0;i<n;i++){var y=8*i/n,a=2*Math.PI*y,b=2*Math.PI*y/tv,t=i/(n-1)*(st.length-1),k=Math.min(Math.floor(t),st.length-2);x.strokeStyle=mix(st[k],st[k+1],t-k);x.beginPath();x.moveTo(R*Math.cos(a),R*Math.sin(a));x.lineTo(R*rv*Math.cos(b),R*rv*Math.sin(b));x.stroke();}}
+  function glyph(c){var p=prep(c);if(!p)return;var x=p.x,R=p.R,n=+c.dataset.glyph,P=+c.dataset.p,Q=+c.dataset.q,r=+c.dataset.r;x.lineWidth=Math.max(0.6,+c.dataset.sw*R);x.globalAlpha=+c.dataset.op;
+    for(var i=0;i<n;i++){var t=i/n*Q,a=2*Math.PI*t,b=2*Math.PI*t*P/Q;x.strokeStyle=i%2?c.dataset.c2:c.dataset.c1;x.beginPath();x.moveTo(R*Math.cos(a),R*Math.sin(a));x.lineTo(R*r*Math.cos(b),R*r*Math.sin(b));x.stroke();}}
+  function draw(){document.querySelectorAll('canvas[data-rose]').forEach(rose);document.querySelectorAll('canvas[data-glyph]').forEach(glyph);}
+  draw();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(draw,200);});
+
+  // rotating headlines
+  var slides=[].slice.call(document.querySelectorAll('#heads .hslide')),dots=[].slice.call(document.querySelectorAll('#hdots button:not(.pp)')),pause=document.getElementById('hpause'),cur=0,stopped=reduce,hover=false;
+  function show(i){cur=(i+slides.length)%slides.length;slides.forEach(function(s,j){s.classList.toggle('on',j===cur);if(j===cur)s.removeAttribute('aria-hidden');else s.setAttribute('aria-hidden','true');});dots.forEach(function(d,j){if(j===cur)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});}
+  dots.forEach(function(d,j){d.addEventListener('click',function(){show(j);});});
+  function label(){pause.textContent=stopped?'Play':'Pause';pause.setAttribute('aria-pressed',stopped?'true':'false');}
+  pause.addEventListener('click',function(){stopped=!stopped;label();});label();
+  var heads=document.getElementById('heads');heads.addEventListener('mouseenter',function(){hover=true;});heads.addEventListener('mouseleave',function(){hover=false;});
+  setInterval(function(){if(!stopped&&!hover&&!document.hidden)show(cur+1);},6500);
+
+  // data types popping in around the spiral
+  var POPS=[["Journal", "2019 to 2021", "Private", "st-p"], ["Novel, 1813", "Jane Austen", "Library", "st-t"], ["Essay", "Starting over at forty", "Both", "st-b"], ["Memoir, 1861", "Harriet Jacobs", "Library", "st-t"], ["Book chapter", "The first winter", "Venus", "st-v"], ["Poems, 1773", "Phillis Wheatley", "Library", "st-t"], ["Letters", "Letters to my daughter", "Private", "st-p"], ["Speech, 1873", "Susan B. Anthony", "Library", "st-t"], ["Blog posts", "What I learned selling the shop", "Marketplace", "st-m"], ["Letters, 1776", "Abigail Adams", "Library", "st-t"], ["Question and answer pair", "Made from an essay", "Ready to train on", "lav"], ["Essay, 1792", "Mary Wollstonecraft", "Library", "st-t"]],FILE="<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" style=\"flex:none\"><path d=\"M6.5 3.5h7.5l4 4v13h-11.5zM14 3.5v4h4M9.5 12.5h5M9.5 16h5\"/></svg>",slots=[].slice.call(document.querySelectorAll('#pops .pop')),next=slots.length,turn=0;
+  function fill(el,p){el.innerHTML='<span class="cic">'+FILE+'</span><span>'+p[0]+'<small>'+p[1]+'</small></span><span class="tag '+p[3]+'">'+p[2]+'</span>';}
+  if(!reduce)setInterval(function(){if(document.hidden||stopped)return;var el=slots[turn%slots.length];turn++;el.classList.remove('on');setTimeout(function(){fill(el,POPS[next%POPS.length]);next++;el.classList.add('on');},750);},2600);
+})();
+</script>
+</body>
+</html>
